@@ -4,8 +4,8 @@
 \usage{
 generate_report(
   fit,
-  output_file = "postlink_report.Rmd",
-  output_format = "rmd",
+  output_file = NULL,
+  output_format = c("rmd", "qmd", "html", "text"),
   context = NULL,
   provider = NULL,
   api_key = NULL,
