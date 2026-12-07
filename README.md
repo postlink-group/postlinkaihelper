@@ -3,7 +3,7 @@
 # postlinkai
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/IsabellaLiu99/postlinkaihelper/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/IsabellaLiu99/postlinkaihelper/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/postlink-group/postlinkaihelper/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/postlink-group/postlinkaihelper/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 AI-powered helper functions for the
@@ -31,10 +31,10 @@ results and formatted analysis report generation.
 
 ``` r
 # Using pak (recommended)
-pak::pak("IsabellaLiu99/postlinkaihelper")
+pak::pak("postlink-group/postlinkaihelper")
 
 # Using remotes
-remotes::install_github("IsabellaLiu99/postlinkaihelper")
+remotes::install_github("postlink-group/postlinkaihelper")
 ```
 
 Requires the [postlink](https://github.com/postlink-group/postlink)
