@@ -2,7 +2,9 @@
 
 export(explain)
 export(generate_report)
-importFrom(stats,sd)
+importFrom(stats,coef)
+importFrom(stats,confint)
 importFrom(stats,pnorm)
+importFrom(stats,sd)
 importFrom(utils,setTxtProgressBar)
 importFrom(utils,txtProgressBar)

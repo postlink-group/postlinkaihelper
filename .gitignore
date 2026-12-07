@@ -1,0 +1,15 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+docs
+doc
+*.o
+*.so
+*.dll
+src/*.o
+src/*.so
+src/*.dll
+data-raw/*.rds
+/doc/
+/Meta/

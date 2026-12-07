@@ -1,12 +1,17 @@
-Package: postlinkaihelper
+Package: postlinkai
 Type: Package
 Title: AI-Powered Helpers for Post-Linkage Data Analysis
 Version: 0.1.0
 Authors@R:
-    person("Isabella", "Liu", email = "isabellaliu99@example.com", role = c("aut", "cre"))
+    c(
+    person("Isabella", "Liu", email = "aty8zh@virginia.edu", role = c("aut", "cre")),
+    person("Priyanjali", "Bukke", role = "aut"),
+    person("Martin", "Slawski", email = "mslawski@virginia.edu", role = "aut",
+           comment = "mslawski@virginia.edu")
+    )
 Description: Provides AI-assisted interpretation and reporting tools for the
-    postlink package. Includes explain() for natural language interpretation of
-    linkage-corrected model results, and generate_report() for producing
+    'postlink' package. Includes explain() for natural language interpretation
+    of linkage-corrected model results, and generate_report() for producing
     formatted analysis reports. Supports multiple LLM providers (OpenAI,
     Anthropic, Google Gemini, Ollama) and output formats (Markdown, HTML,
     Quarto, Quarto manuscript).
@@ -18,11 +23,11 @@ RoxygenNote: 7.3.1
 Depends:
     R (>= 3.5.0)
 Imports:
+    postlink (>= 0.1.2),
     stats,
     utils
 Suggests:
     httr2,
-    postlink,
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)

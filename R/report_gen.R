@@ -7,10 +7,10 @@
 #   - a named list of fit objects (shows comparison table; the last postlink
 #     object in the list is used as the primary adjusted model)
 #
-# comparison parameter removed — list handling built into fit.
+# comparison parameter removed -- list handling built into fit.
 #
 # Output formats: "rmd" (default), "qmd", "html", "text"
-# Requires: httr2 (optional — Suggests dependency)
+# Requires: httr2 (optional -- Suggests dependency)
 # =============================================================================
 
 
@@ -74,7 +74,7 @@
 #' # Single model
 #' generate_report(fit_adj)
 #'
-#' # List of models — automatic comparison (matches vignette structure)
+#' # List of models -- automatic comparison (matches vignette structure)
 #' generate_report(
 #'   list("Naive" = fit_naive, "Hand-Linked Only" = fit_hl, "Adjusted" = fit_adj),
 #'   output_file = "lifem_report.Rmd",
@@ -103,7 +103,7 @@ generate_report <- function(fit,
   if (!is.null(context) && !is.list(context))
     stop("'context' must be a named list or NULL.", call. = FALSE)
 
-  # ── Detect single vs list ──────────────────────────────────────────────────
+  # -- Detect single vs list --------------------------------------------------
   is_fit_list <- is.list(fit) && !inherits(fit, c(
     "glm","lm","glmMixture","glmELE","glmMixBayes",
     "coxphMixture","coxphELE","survMixBayes","ctableMixture"
@@ -133,7 +133,7 @@ generate_report <- function(fit,
     fit_list    <- NULL
   }
 
-  # ── Extract info and build report ──────────────────────────────────────────
+  # -- Extract info and build report ------------------------------------------
   info        <- .extract_fit_info(primary_fit, context, fit_list)
   provider <- if (!is.null(provider)) provider else .detect_provider(NULL)
   api_key  <- .resolve_key(api_key, provider)
@@ -187,11 +187,11 @@ generate_report <- function(fit,
 }
 
 
-# ── Null-coalescing helper ────────────────────────────────────────────────────
+# -- Null-coalescing helper ----------------------------------------------------
 `%||%` <- function(a, b) if (!is.null(a)) a else b
 
 
-# ── Internal: extract info from primary fit ───────────────────────────────────
+# -- Internal: extract info from primary fit -----------------------------------
 .extract_fit_info <- function(fit, context = NULL, fit_list = NULL) {
 
   is_mixture <- inherits(fit, c("glmMixture","coxphMixture","ctableMixture"))
@@ -232,7 +232,7 @@ generate_report <- function(fit,
   predictor_label <- context$predictor_label %||% NULL
   formula_str     <- tryCatch(deparse(fit$call$formula), error = function(e) "")
 
-  # Coefficient table — primary adjusted model only
+  # Coefficient table -- primary adjusted model only
   # p_values come from .get_coef_df() (uses summary() internally); do NOT overwrite.
   coef_df <- .get_coef_df(fit)
   coef_df$z_stat <- round(coef_df$estimate / coef_df$se, 3)
@@ -327,7 +327,7 @@ generate_report <- function(fit,
 }
 
 
-# ── AI summary ────────────────────────────────────────────────────────────────
+# -- AI summary ----------------------------------------------------------------
 .summarise_with_ai <- function(info, context = NULL, fit_list = NULL, provider = NULL, api_key = NULL, model = NULL) {
 
   coef_lines <- paste(apply(info$coef_df, 1, function(r) {
@@ -350,11 +350,11 @@ generate_report <- function(fit,
   method_context <- paste0(
     "Primary adjustment method: ", info$method_short, ". ",
     if (info$is_mixture)
-      "The EM mixture model down-weights false links — adjusted coefficients reflect correctly matched records."
+      "The EM mixture model down-weights false links -- adjusted coefficients reflect correctly matched records."
     else if (info$is_ele)
       "ELE weighting corrects for mismatch bias using block-level mismatch rates."
     else
-      "Bayesian mixture model — posterior estimates for correctly matched records."
+      "Bayesian mixture model -- posterior estimates for correctly matched records."
   )
 
   comp_block <- ""
@@ -375,9 +375,9 @@ generate_report <- function(fit,
   system_msg <- paste0(
     "You are a statistician writing the Results section of an academic paper. ",
     "CRITICAL: The primary model coefficients are ALREADY ADJUSTED for record ",
-    "linkage errors. Do NOT say estimates may be biased due to linkage — corrected. ",
+    "linkage errors. Do NOT say estimates may be biased due to linkage -- corrected. ",
     "If comparison models are provided, note how adjusted estimates differ from ",
-    "naive or restricted estimates — this demonstrates the value of the correction. ",
+    "naive or restricted estimates -- this demonstrates the value of the correction. ",
     "Rules: (1) Only reference exact numbers provided. (2) No causation unless ",
     "context supports it. (3) Note p < 0.05 significance. (4) 3-5 sentences. ",
     "(5) No headers. (6) No disclaimer."
@@ -387,7 +387,7 @@ generate_report <- function(fit,
     ctx_block,
     method_context, "\n\n",
     comp_block,
-    "Primary adjusted model — corrected coefficients:\n", coef_lines, "\n\n",
+    "Primary adjusted model -- corrected coefficients:\n", coef_lines, "\n\n",
     "Write a 3-5 sentence Results summary.",
     if (!is.null(info$comparison_data) && length(info$comparison_data) > 1)
       " Mention how adjusted estimates compare to naive." else ""
@@ -397,7 +397,7 @@ generate_report <- function(fit,
 }
 
 
-# ── Build document ────────────────────────────────────────────────────────────
+# -- Build document ------------------------------------------------------------
 .build_report <- function(info, ai_summary, output_format) {
 
   date_str <- format(Sys.Date(), "%B %d, %Y")
@@ -486,7 +486,7 @@ generate_report <- function(fit,
   results_body <- paste0(
     disclaimer, "\n\n", ai_summary, "\n\n",
     comp_block,
-    subsec("Adjusted Model — Coefficient Table"),
+    subsec("Adjusted Model -- Coefficient Table"),
     coef_tbl, "\n\n", sig_note
   )
 
@@ -508,7 +508,7 @@ generate_report <- function(fit,
 }
 
 
-# ── Methods text (deterministic) ─────────────────────────────────────────────
+# -- Methods text (deterministic) ---------------------------------------------
 .build_methods_text <- function(info, bold, code, subsec, is_md) {
 
   opening <- paste0(
@@ -604,7 +604,7 @@ generate_report <- function(fit,
 }
 
 
-# ── Comparison table ──────────────────────────────────────────────────────────
+# -- Comparison table ----------------------------------------------------------
 .make_comparison_table <- function(comparison_data, output_format) {
 
   is_md     <- output_format %in% c("rmd","qmd","text")
@@ -619,14 +619,14 @@ generate_report <- function(fit,
       term  <- all_terms[ti]
       cells <- sapply(comparison_data, function(m) {
         idx <- which(m$terms == term)
-        if (length(idx)==0) return("—")
+        if (length(idx)==0) return("--")
         sprintf("%.4f (%.4f)", m$est[idx], m$se[idx])
       })
       paste0("| ", term, " | ", paste(cells, collapse=" | "), " |")
     })
     n_row <- paste0("| n | ",
                     paste(sapply(comparison_data, function(m)
-                      if (!is.na(m$n)) format(m$n, big.mark=",") else "—"),
+                      if (!is.na(m$n)) format(m$n, big.mark=",") else "--"),
                       collapse=" | "), " |")
     paste(c(hdr, sep, rows, n_row), collapse="\n")
   } else {
@@ -637,14 +637,14 @@ generate_report <- function(fit,
       term  <- all_terms[ti]
       cells <- sapply(comparison_data, function(m) {
         idx <- which(m$terms == term)
-        if (length(idx)==0) return(td("—"))
+        if (length(idx)==0) return(td("--"))
         td(sprintf("%.4f (%.4f)", m$est[idx], m$se[idx]))
       })
       paste0("<tr>", td(term), paste(cells,collapse=""), "</tr>")
     })
     n_row_html <- paste0("<tr>", td("n"),
                          paste(sapply(comparison_data, function(m)
-                           td(if (!is.na(m$n)) format(m$n,big.mark=",") else "—")),
+                           td(if (!is.na(m$n)) format(m$n,big.mark=",") else "--")),
                            collapse=""), "</tr>")
     paste0("<table>\n<thead><tr>",hcells,"</tr></thead>\n<tbody>\n",
            paste(c(rows_html,n_row_html),collapse="\n"),"\n</tbody>\n</table>")
@@ -652,7 +652,7 @@ generate_report <- function(fit,
 }
 
 
-# ── Coefficient tables ────────────────────────────────────────────────────────
+# -- Coefficient tables --------------------------------------------------------
 .make_coef_table <- function(coef_df, output_format) {
   has_ci <- all(c("ci_lower","ci_upper") %in% names(coef_df))
   if (output_format == "html") {

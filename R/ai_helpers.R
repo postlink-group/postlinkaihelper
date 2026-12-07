@@ -1,20 +1,20 @@
 # =============================================================================
 # ai_helpers.R
-# explain() — plain-language interpretation of fitted postlink models
+# explain() -- plain-language interpretation of fitted postlink models
 #
 # Provider and API key are passed directly as function parameters.
 # If not specified, provider is auto-detected from available environment
 # variables. No helper functions required.
 #
 # Supported providers:
-#   "anthropic" — ANTHROPIC_API_KEY  (default if key present)
-#   "openai"    — OPENAI_API_KEY
-#   "gemini"    — GEMINI_API_KEY
-#   "ollama"    — local, no key needed
+#   "anthropic" -- ANTHROPIC_API_KEY  (default if key present)
+#   "openai"    -- OPENAI_API_KEY
+#   "gemini"    -- GEMINI_API_KEY
+#   "ollama"    -- local, no key needed
 # =============================================================================
 
 
-# ── Internal: provider detection ──────────────────────────────────────────────
+# -- Internal: provider detection ----------------------------------------------
 
 #' Detect provider from env vars or explicit argument
 #' @noRd
@@ -23,7 +23,7 @@
   if (nchar(Sys.getenv("ANTHROPIC_API_KEY")) > 0) return("anthropic")
   if (nchar(Sys.getenv("OPENAI_API_KEY"))    > 0) return("openai")
   if (nchar(Sys.getenv("GEMINI_API_KEY"))    > 0) return("gemini")
-  "anthropic"  # fallback — will error with a clear message if key missing
+  "anthropic"  # fallback -- will error with a clear message if key missing
 }
 
 
@@ -78,9 +78,9 @@
 }
 
 
-# ── Internal: LLM dispatch ────────────────────────────────────────────────────
+# -- Internal: LLM dispatch ----------------------------------------------------
 
-#' Unified LLM call — dispatches to correct provider
+#' Unified LLM call -- dispatches to correct provider
 #' Returns a list: list(text = "...", metadata = list(...))
 #' @noRd
 .call_llm <- function(user_msg, system_msg, provider, api_key,
@@ -180,7 +180,7 @@
                           temperature = NULL) {
   model <- model %||% "gemini-3.8-flash"
 
-  # ── Thinking-model guard ──────────────────────────────────────────────────
+  # -- Thinking-model guard --------------------------------------------------
   # Gemini models whose names contain "thinking" output internal chain-of-thought
   # rather than a clean response, producing garbled or cut-off text.
   is_thinking <- grepl("thinking", model, ignore.case = TRUE)
@@ -301,11 +301,11 @@
 }
 
 
-# ── Internal: null-coalescing ─────────────────────────────────────────────────
+# -- Internal: null-coalescing -------------------------------------------------
 `%||%` <- function(a, b) if (!is.null(a)) a else b
 
 
-# ── Internal: method description ─────────────────────────────────────────────
+# -- Internal: method description ---------------------------------------------
 
 #' @noRd
 .describe_method <- function(fit) {
@@ -335,7 +335,7 @@
         "modelled as correct match (C=1) or false link (C=0). EM iterates between ",
         "estimating posterior match probabilities (E-step) and updating regression ",
         "parameters for true matches (M-step). Coefficients are for correctly matched ",
-        "records only — already linkage-error-corrected."),
+        "records only -- already linkage-error-corrected."),
       estimator_note = NULL,
       extras = extras
     ))
@@ -368,7 +368,7 @@
       method_description = paste0(
         "Bayesian mixture modeling with MCMC posterior inference (Gutman et al., 2016). ",
         "Posterior samples via Stan (No-U-Turn Sampler). Reported coefficients are ",
-        "posterior estimates for correctly matched records — already corrected."),
+        "posterior estimates for correctly matched records -- already corrected."),
       estimator_note = NULL,
       n_estimators = 1L,
       estimator_names = NULL,
@@ -385,7 +385,7 @@
 }
 
 
-# ── Internal: coefficient extraction ─────────────────────────────────────────
+# -- Internal: coefficient extraction -----------------------------------------
 
 #' Extract outcome model coefficients as a data frame with significance
 #' Uses summary() to get accurate p-values rather than rule-of-thumb |z|>2
@@ -394,7 +394,7 @@
   postlink_classes <- c("glmMixture","glmELE","glmMixBayes",
                         "coxphMixture","coxphELE","survMixBayes","ctableMixture")
 
-  # Standard glm/lm — use summary() for exact p-values
+  # Standard glm/lm -- use summary() for exact p-values
   if (!any(sapply(postlink_classes, function(cl) inherits(fit, cl)))) {
     cf <- tryCatch(coef(summary(fit)), error = function(e) NULL)
     if (!is.null(cf) && ncol(cf) >= 4) {
@@ -520,7 +520,7 @@
 }
 
 
-# ── Public: explain() ─────────────────────────────────────────────────────────
+# -- Public: explain() ---------------------------------------------------------
 
 #' Explain One or More Fitted postlink Models in Plain Language
 #'
@@ -696,7 +696,7 @@ explain <- function(fit,
   system_msg <- paste0(
     "You are a statistician explaining post-linkage data analysis results. ",
     "CRITICAL: The outcome model coefficients are ALREADY ADJUSTED for record ",
-    "linkage errors — do NOT warn about mismatch bias, it has been corrected. ",
+    "linkage errors -- do NOT warn about mismatch bias, it has been corrected. ",
     "Tasks: (1) Briefly name the adjustment method and what it corrected for. ",
     "(2) Interpret each corrected coefficient in plain language, noting direction ",
     "and size. (3) Comment on statistical significance using the p-values provided ",
@@ -755,9 +755,9 @@ explain <- function(fit,
   system_msg <- paste0(
     "You are a statistician comparing regression models from a post-linkage analysis. ",
     "CRITICAL: Coefficients from postlink-adjusted models are ALREADY CORRECTED for ",
-    "linkage errors — do NOT warn about bias in adjusted models. ",
+    "linkage errors -- do NOT warn about bias in adjusted models. ",
     "(1) Briefly describe what each model does. ",
-    "(2) Compare coefficients — note key differences in magnitude and direction. ",
+    "(2) Compare coefficients -- note key differences in magnitude and direction. ",
     "(3) Explain what the differences reveal about linkage error correction. ",
     "(4) Comment on statistical significance where p-values are provided. ",
     "(5) No causation unless context supports it. 4-6 sentences. No headers.")
@@ -773,7 +773,7 @@ explain <- function(fit,
                        max_tokens = max_tokens, temperature = temperature, seed = seed)
 
   if (verbose) {
-    cat("\n--- postlink: explain() — Model Comparison ---\n\n")
+    cat("\n--- postlink: explain() -- Model Comparison ---\n\n")
     cat(result$text)
     cat("\n\n[AI-generated. Verify before use.]\n")
   }
